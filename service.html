@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Submit Service Request</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Service Optimization Tool</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="login.html">Logout</a>
+</nav>
+</header>
+
+
+<div class="service-container">
+
+<h2>Submit Service Request</h2>
+
+<form id="serviceForm">
+
+<label>Service Title</label>
+<input type="text" id="title" placeholder="Enter service title" required>
+
+<label>Description</label>
+<textarea id="description" placeholder="Describe the issue" required></textarea>
+
+<label>Priority</label>
+<select id="priority">
+<option value="Low">Low</option>
+<option value="Medium">Medium</option>
+<option value="High">High</option>
+</select>
+
+<button type="submit">Submit Request</button>
+
+</form>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

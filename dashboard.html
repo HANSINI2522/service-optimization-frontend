@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Service Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Service Optimization Tool</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="service.html">Submit Request</a>
+<a href="login.html">Logout</a>
+</nav>
+</header>
+
+<h2 style="text-align:center;">Service Dashboard</h2>
+
+<!-- Dashboard Statistics -->
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h3>Total Requests</h3>
+<p id="totalRequests">0</p>
+</div>
+
+<div class="card">
+<h3>High Priority</h3>
+<p id="highPriority">0</p>
+</div>
+
+<div class="card">
+<h3>Medium Priority</h3>
+<p id="mediumPriority">0</p>
+</div>
+
+<div class="card">
+<h3>Low Priority</h3>
+<p id="lowPriority">0</p>
+</div>
+
+</div>
+
+<!-- Service Request Table -->
+
+<h2 style="text-align:center;">Submitted Service Requests</h2>
+
+<table id="requestTable">
+
+<tr>
+<th>Service Title</th>
+<th>Description</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+
+</table>
+
+
+<script>
+
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+const table = document.getElementById("requestTable");
+
+let high = 0;
+let medium = 0;
+let low = 0;
+
+requests.forEach((req,index) => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = req.title;
+row.insertCell(1).innerText = req.description;
+row.insertCell(2).innerText = req.priority;
+
+// Status dropdown
+let statusCell = row.insertCell(3);
+
+let select = document.createElement("select");
+
+select.innerHTML = `
+<option value="Pending">Pending</option>
+<option value="Completed">Completed</option>
+`;
+
+select.value = req.status || "Pending";
+
+select.addEventListener("change", function(){
+
+requests[index].status = this.value;
+localStorage.setItem("requests", JSON.stringify(requests));
+
+});
+
+statusCell.appendChild(select);
+
+// Priority counters
+if(req.priority === "High") high++;
+if(req.priority === "Medium") medium++;
+if(req.priority === "Low") low++;
+
+});
+
+document.getElementById("totalRequests").innerText = requests.length;
+document.getElementById("highPriority").innerText = high;
+document.getElementById("mediumPriority").innerText = medium;
+document.getElementById("lowPriority").innerText = low;
+
+</script>
+
+</body>
+
+</html>
